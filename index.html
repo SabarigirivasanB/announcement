@@ -253,7 +253,7 @@ body.opened .music{display:flex}
     <h3 class="reveal">Growing every day</h3>
 
     <div class="growth reveal d1" id="growth">
-      <div class="row"><span>Week</span><b id="wk">–</b><span>of 40</span></div>
+      <div class="row"><span>We’re in our</span><b id="wk">–</b><span>week</span></div>
       <div class="bar"><i id="barFill"></i><em id="barDot">👶</em></div>
       <p>Right now our little one is about the size of <strong id="fruit">a mango</strong>, and getting bigger (and kickier!) every single day.</p>
     </div>
@@ -600,8 +600,10 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 /* ---------- pregnancy week ---------- */
 const SIZES = {4:"a poppy seed",5:"a sesame seed",6:"a grain of dal",7:"a blueberry",8:"a rajma bean",9:"a grape",10:"a jamun",11:"a fig",12:"a lime",13:"a lemon",14:"a peach",15:"an apple",16:"an avocado",17:"a pomegranate",18:"a sweet potato",19:"a mango",20:"a banana",21:"a carrot",22:"a small papaya",23:"a big Alphonso mango",24:"a bhutta (corn cob)",25:"a cauliflower",26:"a head of lettuce",27:"a cabbage",28:"a brinjal",29:"a butternut squash",30:"a big cucumber",31:"a coconut",32:"a bottle gourd",33:"a pineapple",34:"a cantaloupe",35:"a honeydew melon",36:"a large papaya",37:"a winter melon",38:"a small pumpkin",39:"a watermelon",40:"a watermelon"};
 const daysLeft = (new Date(CONFIG.dueDate) - new Date()) / 864e5;
-const week = Math.max(4, Math.min(40, Math.floor(40 - daysLeft / 7)));
-$("#wk").textContent = week;
+// the week we're *in* (28 weeks 3 days = our 29th week)
+const week = Math.max(4, Math.min(40, Math.floor(40 - daysLeft / 7) + 1));
+const ordinal = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
+$("#wk").textContent = ordinal(week);
 $("#fruit").textContent = SIZES[week];
 function fillGrowth() {
   const pct = (week / 40) * 100;
